@@ -1,5 +1,25 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="dexarm_control_joint" params="name initial sign offset">
+        <joint name="${name}">
+            <xacro:if value="${'$(arg is_simulation)' == 'true' or '$(arg use_fake_hardware)' == 'true'}">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                    <param name="initial_value">${initial}</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </xacro:if>
+            <xacro:unless value="${'$(arg is_simulation)' == 'true' or '$(arg use_fake_hardware)' == 'true'}">
+                <param name="encoder_sign">${sign}</param>
+                <param name="encoder_offset">${offset}</param>
+                <xacro:if value="$(arg allow_motion)">
+                    <command_interface name="position"/>
+                </xacro:if>
+                <state_interface name="position"/>
+            </xacro:unless>
+        </joint>
+    </xacro:macro>
+
     <xacro:macro name="dexarm_ros2_control" params="name initial_positions_file">
         <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
 
@@ -16,32 +36,21 @@
                     </hardware>
                 </xacro:if>
                 <xacro:unless value="$(arg use_fake_hardware)">
-                    <!-- USE REAL HARDWARE HERE -->
                     <hardware>
+                        <plugin>dexarm/DexArmSystem</plugin>
+                        <param name="port">$(arg port)</param>
+                        <param name="allow_motion">$(arg allow_motion)</param>
+                        <param name="motion_center">$(arg motion_center)</param>
                     </hardware>
                 </xacro:unless>
             </xacro:unless>
-            <joint name="bases">
-                <command_interface name="position"/>
-                <state_interface name="position">
-                  <param name="initial_value">${initial_positions['bases']}</param>
-                </state_interface>
-                <state_interface name="velocity"/>
-            </joint>
-            <joint name="B_Rot-In_1">
-                <command_interface name="position"/>
-                <state_interface name="position">
-                  <param name="initial_value">${initial_positions['B_Rot-In_1']}</param>
-                </state_interface>
-                <state_interface name="velocity"/>
-            </joint>
-            <joint name="Join-In_2">
-                <command_interface name="position"/>
-                <state_interface name="position">
-                  <param name="initial_value">${initial_positions['Join-In_2']}</param>
-                </state_interface>
-                <state_interface name="velocity"/>
-            </joint>
+            <!-- Convert calibrated encoder angles to the URDF's yaw and link-angle zeros. -->
+            <xacro:dexarm_control_joint name="bases" initial="${initial_positions['bases']}"
+                                        sign="-1" offset="0"/>
+            <xacro:dexarm_control_joint name="B_Rot-In_1" initial="${initial_positions['B_Rot-In_1']}"
+                                        sign="1" offset="${atan2(0.150, 0.0112) - radians(105.24)}"/>
+            <xacro:dexarm_control_joint name="Join-In_2" initial="${initial_positions['Join-In_2']}"
+                                        sign="-1" offset="${atan2(-0.058, 0.138) - radians(9.60)}"/>
 
         </ros2_control>
     </xacro:macro>

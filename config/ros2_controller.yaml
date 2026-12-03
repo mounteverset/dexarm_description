@@ -1,5 +1,5 @@
 # This config file is used by ros2_control
-controller_manager:
+/**/controller_manager:
   ros__parameters:
     update_rate: 100  # Hz
 
@@ -10,7 +10,7 @@ controller_manager:
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
-arm_controller:
+/**/arm_controller:
   ros__parameters:
     joints:
       - bases
@@ -20,4 +20,9 @@ arm_controller:
       - position
     state_interfaces:
       - position
-      - velocity
+    constraints:
+      goal_time: 2.0
+      stopped_velocity_tolerance: 0.0
+      bases: {trajectory: 0.020, goal: 0.005}
+      B_Rot-In_1: {trajectory: 0.020, goal: 0.005}
+      Join-In_2: {trajectory: 0.020, goal: 0.005}

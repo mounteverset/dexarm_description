@@ -14,13 +14,15 @@ This package contains the URDF model, meshes, and associated configuration files
 
     source ~/ros2_ws/install/setup.bash
 
-For the **Usage Guidelines**, users typically want to know how to visualize the robot model in RViz or launch it in a simulation environment. The `launch/` directory provides `controllers.launch.py`, which starts the robot state publisher and loads the controllers needed for visualization.
+## MoveIt 2 demo (ROS 2 Jazzy)
 
-## Usage
+After building and sourcing the workspace:
 
-To visualize the DexArm model in RViz:
+```bash
+ros2 launch dexarm_description moveit_demo.launch.py
+```
 
-  ros2 launch dexarm_description controllers.launch.py
+Choose the `arm` planning group in RViz, set a goal, and use **Plan & Execute**. Add `rviz:=false` for headless use. The demo runs in `/dexarm_mock` on mock hardware and never opens a serial port.
 
 ## File Structure
 

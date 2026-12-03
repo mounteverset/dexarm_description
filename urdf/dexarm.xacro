@@ -6,6 +6,9 @@
     <xacro:arg name="is_simulation" default="true" />
     <xacro:arg name="use_fake_hardware" default="true" />
     <xacro:arg name="fake_sensor_commands" default="false" />
+    <xacro:arg name="port" default="/dev/ttyACM0" />
+    <xacro:arg name="allow_motion" default="false" />
+    <xacro:arg name="motion_center" default="unset" />
     <xacro:arg name="prefix" default="" />
     <xacro:arg name="use_gripper" default="false" /> <!-- gripper or vacuum suction -->
     <xacro:arg name="use_vacuum_suction" default="true" />

@@ -14,7 +14,10 @@ Visualization Manager:
       Name: Grid
       Value: true
     - Class: moveit_rviz_plugin/MotionPlanning
+      Move Group Namespace: $(var move_group_namespace)
       Name: MotionPlanning
+      Planning Request:
+        Planning Group: arm
       Planned Path:
         Loop Animation: true
         State Display Time: 0.05 s
