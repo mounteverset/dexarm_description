@@ -21,8 +21,8 @@
     state_interfaces:
       - position
     constraints:
-      goal_time: 2.0
+      goal_time: 3.0
       stopped_velocity_tolerance: 0.0
-      bases: {trajectory: 0.0, goal: 0.010}
-      B_Rot-In_1: {trajectory: 0.0, goal: 0.010}
-      Join-In_2: {trajectory: 0.0, goal: 0.010}
+      bases: {trajectory: 0.0, goal: 0.015}
+      B_Rot-In_1: {trajectory: 0.0, goal: 0.015}
+      Join-In_2: {trajectory: 0.0, goal: 0.015}

@@ -42,6 +42,7 @@
                         <plugin>dexarm_control/DexArmSystem</plugin>
                         <param name="port">$(arg port)</param>
                         <param name="allow_motion">$(arg allow_motion)</param>
+                        <param name="motion_mode">$(arg motion_mode)</param>
                         <param name="measured_limit_margin">${cal['safety']['measured_limit_margin']}</param>
                         <param name="elbow_min_angle">${cal['safety']['elbow_min_angle']}</param>
                         <param name="elbow_max_angle">${cal['safety']['elbow_max_angle']}</param>

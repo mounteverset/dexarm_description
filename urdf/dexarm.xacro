@@ -8,6 +8,7 @@
     <xacro:arg name="fake_sensor_commands" default="false" />
     <xacro:arg name="port" default="/dev/ttyACM0" />
     <xacro:arg name="allow_motion" default="false" />
+    <xacro:arg name="motion_mode" default="g1" />
     <xacro:arg name="prefix" default="" />
     <xacro:arg name="use_gripper" default="false" /> <!-- gripper or vacuum suction -->
     <xacro:arg name="use_vacuum_suction" default="true" />
