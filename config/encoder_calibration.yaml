@@ -1,0 +1,24 @@
+# Factory encoder-to-URDF calibration for Rotrics DexArm V3.2 (firmware V2.4.4).
+# Joint angle = encoder_sign * encoder_angle + encoder_offset
+# where encoder_angle is the shortest signed offset from the M889 calibration stop.
+encoder_calibration:
+  bases:
+    axis: X
+    sign: -1
+    offset: 0.0
+  B_Rot-In_1:
+    axis: Y
+    sign: 1
+    # atan2(0.150, 0.0112) - radians(105.24)
+    offset: -0.34051654866505565
+  Join-In_2:
+    axis: Z
+    sign: -1
+    # atan2(-0.058, 0.138) - radians(9.60)
+    offset: -0.565425965808625
+  safety:
+    measured_limit_margin: 0.015
+    elbow_min_angle: 0.6108652381980153   # 35 deg
+    elbow_max_angle: 2.705260340591211    # 155 deg
+    lower_arm_zero_angle: 1.496267580945714   # atan2(0.150, 0.0112)
+    upper_arm_zero_angle: -0.3978742544234389 # atan2(-0.058, 0.138)

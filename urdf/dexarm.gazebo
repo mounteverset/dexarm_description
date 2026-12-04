@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 
 <robot>
-    <gazebo>  
-        <plugin filename="libign_ros2_control-system.so" name="ign_ros2_control::IgnitionROS2ControlPlugin">
-            <parameters>$(find dexarm_description)/config/ros2_controller.yaml</parameters>           
+    <gazebo>
+        <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+            <parameters>$(find dexarm_description)/config/ros2_controller.yaml</parameters>
         </plugin>
     </gazebo>
 
@@ -29,6 +29,14 @@
 
     <gazebo reference="EE">
         <material>Gazebo/Black</material>
+    </gazebo>
+
+    <gazebo reference="Out_1">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+    <gazebo reference="Out_2">
+        <material>Gazebo/White</material>
     </gazebo>
 
 
